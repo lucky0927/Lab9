@@ -1,57 +1,25 @@
-# Welcome to your Expo app 👋
+# Campus Lost & Found (`CampusLostAndFound`)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native (Expo) mobile application built for **Practical Tutorial 09: Cloud Databases in React Native** using **Firebase Cloud Firestore** and the **Firebase Modular Web SDK**.
 
-## Get started
+## What Was Built
 
-1. Install dependencies
+- **Firebase & Cloud Firestore Integration (`config/firebaseConfig.ts`)**: Connected the Expo app to Firebase using the Modular Web SDK (`initializeApp`, `getFirestore`) so it works directly in Expo Go without custom native builds.
+- **Firestore CRUD Service (`services/itemService.ts`)**: Implemented modular database operations against the `lost_items` collection:
+  - **Create (`addItem`)**: Saves lost/found notices with trimmed fields and a `serverTimestamp()`.
+  - **Read Real-Time (`subscribeToItems`)**: Subscribes to live Firestore updates ordered by `createdAt` descending via `onSnapshot`.
+  - **Update (`updateItem`, `toggleItemStatus`)**: Supports full notice editing and one-tap toggling between `"Lost"` and `"Found"` statuses.
+  - **Delete (`deleteItem`)**: Permanently removes a document from Firestore.
+- **Navigation Layout (`src/app/_layout.tsx`)**: Configured Expo Router `Stack` with `headerShown: false` to display the custom dashboard header.
+- **Lost & Found UI (`src/app/index.tsx`)**:
+  - Fixed top dashboard with title, live sync subtitle, `+ Post` button, live `Lost Items` / `Found Items` summary cards, and `All` / `Lost` / `Found` filter chips.
+  - Scrollable real-time `FlatList` feed with status badges, location and contact rows, `Mark as Found` / `Mark as Lost` toggle, edit button, and delete confirmation alert (`Delete Notice`).
+  - Slide-up bottom modal (`Post New Notice` / `Edit Notice`) with red/green status selector, validation, and loading indicator.
+- **Output Screenshots (`Output_Screens/`)**: Directory prepared for saving application and Firestore Console screenshots for submission.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Running the Project
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
-"# Lab9" 

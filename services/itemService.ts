@@ -39,7 +39,7 @@ export const addItem = async ({
     const docRef = await addDoc(itemsCollectionRef, {
         title: title.trim(),
         location: location.trim(),
-        contact,
+        contact: contact.trim(),
         status: status || "Lost",
         createdAt: serverTimestamp()
     });
